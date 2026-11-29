@@ -1,0 +1,70 @@
+{
+  "Simulated Annealing": {
+    "scope": "cpp",
+    "prefix": [
+      "template_sa",
+      "simulated_annealing"
+    ],
+    "description": "焼きなましのwhileループ（最大化。初期解・スコア・近傍生成を編集）",
+    "body": [
+      "const double time_limit_ms = 1900.0;",
+      "const double start_temperature = 100.0, end_temperature = 0.1;",
+      "auto start_time = std::chrono::steady_clock::now();",
+      "std::mt19937 rng(0);",
+      "std::uniform_real_distribution<double> random01(0.0, 1.0);",
+      "auto current = ${1:initial_state};",
+      "double current_score = ${2:initial_score};",
+      "auto best = current;",
+      "double best_score = current_score;",
+      "while(true) {",
+      "\tdouble elapsed_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start_time).count();",
+      "\tif(elapsed_ms >= time_limit_ms) break;",
+      "\tdouble progress = elapsed_ms / time_limit_ms;",
+      "\tdouble temperature = start_temperature * std::pow(end_temperature / start_temperature, progress);",
+      "",
+      "\tauto next = current;",
+      "\t${3:// next を変更して近傍を作る。無効な近傍なら continue。}",
+      "\tdouble next_score = ${4:current_score}; // next のスコアを計算する。",
+      "\tdouble diff = next_score - current_score; // 最小化なら current_score - next_score。",
+      "\tif(diff >= 0.0 || random01(rng) < std::exp(diff / temperature)) {",
+      "\t\tcurrent = std::move(next);",
+      "\t\tcurrent_score = next_score;",
+      "\t\tif(current_score > best_score) { // 最小化なら <。",
+      "\t\t\tbest = current;",
+      "\t\t\tbest_score = current_score;",
+      "\t\t}",
+      "\t}",
+      "}",
+      "// best が探索中の最良解、best_score がそのスコア。",
+      "$0"
+    ]
+  },
+  "Hill Climbing": {
+    "scope": "cpp",
+    "prefix": [
+      "template_hc",
+      "hill_climbing"
+    ],
+    "description": "山登りのwhileループ（最大化。初期解・スコア・近傍生成を編集）",
+    "body": [
+      "const double time_limit_ms = 1900.0;",
+      "auto start_time = std::chrono::steady_clock::now();",
+      "auto current = ${1:initial_state};",
+      "double current_score = ${2:initial_score};",
+      "while(true) {",
+      "\tdouble elapsed_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start_time).count();",
+      "\tif(elapsed_ms >= time_limit_ms) break;",
+      "",
+      "\tauto next = current;",
+      "\t${3:// next を変更して近傍を作る。無効な近傍なら continue。}",
+      "\tdouble next_score = ${4:current_score}; // next のスコアを計算する。",
+      "\tif(next_score >= current_score) { // 最小化なら <=。同点の遷移を避けるなら >。",
+      "\t\tcurrent = std::move(next);",
+      "\t\tcurrent_score = next_score;",
+      "\t}",
+      "}",
+      "// current が探索後の解、current_score がそのスコア。",
+      "$0"
+    ]
+  }
+}
