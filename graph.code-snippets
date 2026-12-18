@@ -70,6 +70,7 @@
       "全方位木DP"
     ],
     "body": [
+      "ll n = in();",
       "struct S {",
       "\tll sum;",
       "\tll cnt;",
