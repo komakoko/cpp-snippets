@@ -75,7 +75,7 @@
       "\tll cnt;",
       "};",
       "Rerooting<S> dp(n);",
-      "// 各辺を dp.add_edge(u, v) で登録",
+      "rep(i, n-1) dp.add_edge(in()-1, in()-1);",
       "",
       "auto e = [] { return S{0, 0}; };",
       "auto merge = [](S a, S b) -> S {",
