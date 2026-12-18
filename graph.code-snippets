@@ -63,6 +63,33 @@
       "dfs(dfs, 0);"
     ]
   },
+  "rerooting_pre": {
+    "scope": "cpp",
+    "prefix": [
+      "rerooting(必要な関数の定義)",
+      "全方位木DP"
+    ],
+    "body": [
+      "struct S {",
+      "\tll sum;",
+      "\tll cnt;",
+      "};",
+      "Rerooting<S> dp(n);",
+      "// 各辺を dp.add_edge(u, v) で登録",
+      "",
+      "auto e = [] { return S{0, 0}; };",
+      "auto merge = [](S a, S b) -> S {",
+      "\treturn {a.sum + b.sum, a.cnt + b.cnt};",
+      "};",
+      "auto send = [&](S x, int from, int to, int id) -> S {",
+      "\tx.cnt++;",
+      "\tx.sum += x.cnt;",
+      "\treturn x;",
+      "};",
+      "dp.build(e, merge, send, 0);"
+    ],
+    "description": "全方位木DPの e・merge・send と dp.build（各頂点からの距離の総和）"
+  },
   "bipartite_graph_paint(DFS)": {
     "scope": "cpp",
     "prefix": [
